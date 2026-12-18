@@ -55,4 +55,3 @@
 
 想改地图、加菜或发布网页版？看[开发指南](docs/development.md)和[素材说明](docs/credits.md)。
 
-地图数据部分来自 [© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，按 ODbL 提供。场景经过艺术化处理，项目与校方无隶属关系。
