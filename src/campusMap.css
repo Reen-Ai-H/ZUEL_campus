@@ -1,0 +1,56 @@
+#expedition #campusMap{inset:0;display:grid;place-items:center;z-index:20;background:#0a172a85;backdrop-filter:blur(9px);pointer-events:auto}
+#mapFrame{width:min(1420px,94vw);height:min(89vh,960px);background:#112f36;border-radius:19px;display:grid;grid-template-columns:clamp(225px,21vw,304px) 1fr;overflow:hidden;box-shadow:0 17px 78px #030e1c91;border:1px solid #f8ddaa54}
+#mapFrame aside{background:linear-gradient(125deg,#193e40,#142c34);display:flex;flex-direction:column;padding:20px 12px 12px;min-height:0;box-shadow:7px 0 24px #11242950;z-index:1}
+.mapHeading{padding:0 11px 12px;border-bottom:1px solid #caebe218}
+.mapHeading h2{font-size:26px;font-weight:600;letter-spacing:.1em;color:#f9f0d6}
+.mapHeading small{font-size:11px;color:#95c8b8;letter-spacing:.29em}
+#mapList{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#86afa2 transparent;overscroll-behavior:contain;touch-action:pan-y;flex:1;min-height:0;display:block}
+#mapList h3{font-size:11px;letter-spacing:.23em;color:#a6bbb4;font-weight:500;padding:0 12px;margin:17px 0 8px}
+#mapList button{width:100%;justify-content:flex-start;padding:6px 10px;text-align:left;margin-bottom:2px;gap:11px}
+#mapList small{display:block;font-size:11px;color:#a4c0b6;font-weight:400}
+#mapList i{width:8px;height:8px;border-radius:50%;flex:none;background:#ffc775}
+#mapList em{margin-left:auto;font:12px 'Segoe UI';color:#c1d8cf;font-variant-numeric:tabular-nums}
+#mapList button[aria-current=true]{background:#e8b26824;color:#ffd58a;box-shadow:inset 0 0 0 1px #f3ca7a4d}
+#mapList button:hover{background:#fef9eb24}
+#clearRoute{margin-top:9px;border:1px solid #eefbe121;color:#f2d3a3;background:#0d1f2766}
+#mapSheet{position:relative;overflow:hidden;min-width:0}
+#mapSheet canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#mapSheet canvas:active{cursor:grabbing}
+#mapSheet button,#mapKey,#mapTip{background:#122e34ee;border:1px solid #d6eddf2e;box-shadow:0 2px 9px #19292742;border-radius:11px;color:#ebf4e5}
+#mapSheet button:hover{background:#325757}
+#mapKey{position:absolute;display:flex;flex-direction:column;align-items:center;top:16px;left:17px;padding:6px 12px;font-size:12px;color:#ffd783;pointer-events:none}
+#mapKey span+span{transform:scale(.7,1.5);margin-top:1px}
+#mapSheet [data-map=close]{position:absolute;right:16px;top:16px}
+#mapSheet [data-map=close]:focus{outline:none}
+#mapTools{display:flex;flex-direction:column;position:absolute;right:16px;bottom:16px;gap:5px}
+#mapCredit{position:absolute;left:16px;bottom:9px;color:#d2efe8a1;font-size:10px;text-shadow:1px 1px 2px #112027;pointer-events:none}
+#mapTip{position:absolute;bottom:15px;left:50%;transform:translate(-50%,0);text-align:center;padding:8px 15px;font-size:12px;white-space:nowrap;pointer-events:none}
+#campusMap.courseMap #mapFrame{grid-template-columns:1fr}
+#campusMap.courseMap aside{display:none}
+#radar:before{content:'地图 G';position:absolute;bottom:0;left:0;width:100%;padding:2px 0 4px;color:#ffe0a4;background:linear-gradient(transparent,#102936 60%);font-size:11px;letter-spacing:1px}
+@media(max-width:1000px){#mapTip{top:16px;bottom:auto;font-size:11px;max-width:55%;white-space:normal;padding:5px 9px}}
+@media(max-width:700px),(max-height:530px){
+ #mapFrame{width:100vw;height:100dvh;border-radius:0;border:0;grid-template-columns:180px 1fr}
+ #mapFrame aside{padding:5px}
+ .mapHeading{padding:6px 12px}
+ .mapHeading small,#mapTip,#mapList small{display:none}
+ .mapHeading h2{font-size:18px}
+ #mapList button{font-size:12px;padding:5px;gap:6px}
+ #mapList em{font-size:10px}
+ #mapList h3{font-size:10px;margin:8px 0 4px}
+ #mapTools{right:8px;bottom:8px}
+ #mapKey{left:8px;top:8px}
+ #mapSheet [data-map=close]{top:8px;right:8px}
+ #mapCredit{font-size:9px;left:5px;bottom:4px;max-width:70%}
+ #radar:before{font-size:9px;padding:2px 0}
+}
+@media(max-width:490px) and (orientation:portrait){
+ #mapFrame{display:flex;flex-direction:column-reverse}
+ #mapSheet{flex:1}
+ #mapFrame aside{height:33dvh}
+ .mapHeading{display:none}
+ #mapList button{width:49%}
+ #mapList small{display:block}
+ #clearRoute{margin-top:2px;min-height:27px;font-size:12px;padding:4px}
+ .courseMap #mapSheet{height:100dvh}
+}

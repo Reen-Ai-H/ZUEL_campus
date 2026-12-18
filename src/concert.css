@@ -1,0 +1,24 @@
+#activity.onStage #tapBeat{position:absolute;inset:0;width:100%;height:100%;background:transparent;border-radius:0;box-shadow:none;outline:0;touch-action:none;cursor:pointer;user-select:none}
+#activity.onStage #tapBeat:hover{background:transparent;transform:none}
+#activity.onStage>header{
+ top:var(--edge);left:var(--edge);transform:none;
+ padding:10px 16px;min-width:0;background:linear-gradient(110deg,#102231ed,#14253087);
+ border-left:3px solid #ffbe63;border-radius:3px 16px 16px 3px;
+ pointer-events:none}
+#activity.onStage>header #stat{font-size:14px;color:#e9f8ed;font-variant-numeric:tabular-nums}
+#activity.onStage>header strong{font-size:16px}
+#hud #activity.onStage #gauge{bottom:3%;padding:9px 18px;pointer-events:none;opacity:1;transition:opacity .42s;background:#132131d9;line-height:1.5}
+#hud #activity.onStage #gauge.fade{opacity:0}
+#activity.onStage #hitText{position:absolute;top:53%;left:62%;color:#ffe39a;font-size:clamp(16px,1.7vw,25px);font-weight:800;
+ text-shadow:0 2px 5px #412b15,0 0 18px #d08e34;pointer-events:none;white-space:nowrap}
+#activity.onStage #hitText.soft{color:#ffeedd;font-size:16px}
+#expedition #pausePanel:has(#calibration){display:flex;align-items:center;flex-direction:column;justify-content:center;gap:19px}
+#calibration{text-align:center;padding:16px;background:#122635eb;border-radius:16px}
+#calibration small{color:#c5dbdb}
+#calibration b{display:inline-block;width:110px}
+#pausePanel #calibration button{padding:7px 22px;margin:9px 0;font-size:14px}
+@media(max-width:650px){
+ #activity.onStage>header{font-size:12px;gap:2px;flex-direction:column;align-items:flex-start}
+ #activity.onStage>header #stat,#activity.onStage>header strong{font-size:13px}
+ #activity.onStage #hitText{left:73%}
+}

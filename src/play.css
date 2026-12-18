@@ -1,0 +1,343 @@
+#hud > #expedition {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#expedition > * {
+  position: absolute;
+  pointer-events: auto;
+}
+#go {
+  top: calc(var(--edge) + 80px);
+  left: var(--edge);
+  font-size: 15px;
+  background: #19383aee;
+  color: #ffda81;
+  box-shadow: 0 4px 12px #0b253b35;
+  border: 1px solid #ffffff40;
+  padding: 9px 16px;
+}
+#go b {
+  color: #142f32;
+  background: #ffbf5a;
+  border-radius: 5px;
+  padding: 0 5px;
+  font-size: 12px;
+}
+#excursions {
+  width: min(400px, calc(100vw - 28px));
+  max-height: calc(100% - 35px);
+  overflow: auto;
+  left: var(--edge);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 19px;
+  background: linear-gradient(145deg, #174749f7, #101f2afa);
+  border-radius: 23px;
+  box-shadow: 0 12px 65px #10273366;
+  border: 1px solid #ffffff40;
+  backdrop-filter: blur(17px);
+}
+#excursions header,
+#activity header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#excursions strong {
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+#excursions small,
+#activity small {
+  font-size: 12px;
+  color: #bedbd2;
+  display: block;
+}
+#excursions section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 14px 0;
+}
+#excursions section button {
+  border: 1px solid #b7dece20;
+  display: block;
+  text-align: left;
+  background: #ffffff0e;
+  line-height: 1.65;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+#excursions section button:hover {
+  background: #406560;
+}
+#excursions section button:first-child {
+  grid-column: 1/-1;
+  background: linear-gradient(120deg, #ffbe5b, #ff9657);
+  color: #233438;
+  font-size: 18px;
+}
+#excursions section button:first-child small {
+  color: #563817;
+}
+#radar {
+  left: var(--edge);
+  top: calc(var(--edge) + 131px);
+  width: 136px;
+  height: 136px;
+  border: 4px solid #192e34ed;
+  border-radius: 50%;
+  overflow: hidden;
+  padding: 0;
+  box-shadow: 0 4px 17px #17232280;
+}
+#radar:after {
+  content: '北';
+  position: absolute;
+  background: #162830dd;
+  top: 1px;
+  font-size: 10px;
+  border-radius: 9px;
+  padding: 1px 5px;
+  color: #ffc966;
+}
+#radar canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#nearby {
+  bottom: 96px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #143532ef;
+  border: 1px solid #f6b958aa;
+  color: #ffcf73;
+  max-width: 95%;
+  white-space: normal;
+}
+#hud.playing > :not(#expedition):not(#toast) {
+  display: none !important;
+}
+#hud.playing #radar {
+  top: var(--edge);
+}
+#hud.playing #expedition {
+  pointer-events: auto;
+}
+#activity {
+  inset: 0;
+  pointer-events: none;
+}
+#activity > *,
+#activity button {
+  pointer-events: auto;
+}
+#activity > .leave {
+  position: absolute;
+  top: var(--edge);
+  right: var(--edge);
+  background: #112831e8;
+}
+#activity > header,
+#gauge,
+#feedback,
+#controls,
+#summary {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 19px;
+  background: #142934ed;
+  padding: 12px 19px;
+  box-shadow: 0 5px 21px #14142a40;
+  max-width: 94%;
+}
+#activity > header {
+  top: var(--edge);
+  gap: 20px;
+  min-width: 280px;
+}
+#activity strong {
+  font-size: 18px;
+  color: #ffd480;
+}
+#activity #gauge {
+  bottom: 104px;
+  min-width: 260px;
+  text-align: center;
+  line-height: 1.7;
+}
+#activity #controls {
+  display: flex;
+  gap: 6px;
+  padding: 7px;
+  bottom: 24px;
+  touch-action: none;
+}
+#controls button {
+  font-size: 15px;
+  padding: 12px 18px;
+  min-width: 54px;
+  background: #316362;
+  touch-action: none;
+}
+#controls button.on,
+#controls button:hover {
+  background: #f8bf5d;
+  color: #152935;
+}
+#feedback {
+  top: 24%;
+  font-size: 19px;
+  color: #ffdc82;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#feedback:empty {
+  display: none;
+}
+#feedback.show {
+  animation: stamp 1.7s both;
+}
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 30px) scale(0.77);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.08);
+  }
+  28%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -25px);
+  }
+}
+#summary {
+  width: min(385px, 92vw);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  padding: 32px 24px;
+}
+#summary p {
+  font-size: 16px;
+  white-space: pre-line;
+  line-height: 1.9;
+}
+#activity progress {
+  display: block;
+  margin: 5px auto;
+  width: 100%;
+  accent-color: #ffc261;
+  height: 8px;
+}
+#activity em {
+  font-style: normal;
+  color: #ffcf73;
+}
+#activity small.danger {
+  color: #ff925f;
+}
+@media (max-width: 760px), (max-height: 560px) {
+  #go {
+    top: 73px;
+    left: 12px;
+    font-size: 13px;
+    padding: 5px 9px;
+  }
+  #radar {
+    top: 120px;
+    width: 93px;
+    height: 93px;
+    left: 12px;
+  }
+  #activity > header {
+    top: 68px;
+    min-width: 0;
+    font-size: 12px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  #activity > header strong {
+    font-size: 14px;
+  }
+  #controls button {
+    padding: 8px 9px;
+    min-width: 43px;
+    font-size: 13px;
+  }
+  #hud.playing #radar {
+    width: 76px;
+    height: 76px;
+  }
+  #activity #controls {
+    bottom: 9px;
+  }
+  #activity #gauge {
+    bottom: 77px;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 8px;
+  }
+  #excursions section button {
+    font-size: 13px;
+    padding: 8px;
+  }
+  #excursions small {
+    font-size: 11px;
+  }
+  #excursions {
+    padding: 13px;
+  }
+  #feedback {
+    top: 31%;
+    font-size: 15px;
+  }
+}
+#expedition #pin{pointer-events:none;position:absolute;transform:translate(-50%,-90%);font-size:21px;color:#ffdc7e;filter:drop-shadow(0 1px 2px #1f2c28) drop-shadow(0 0 7px #fa4b09)}
+#expedition #cycle{bottom:98px;left:calc(50% + 158px);font-size:12px;background:#162b2cdc;color:#f8da9f}
+#expedition #compass{left:var(--edge);top:calc(var(--edge) + 278px);padding:8px 12px;background:#173332ea;border:1px solid #fff3;color:#f9eddb;gap:8px;font-size:13px}
+#compass i{color:#ffcc74;display:inline-block;font-style:normal;font-size:18px;line-height:1}
+.playing #expedition #compass{top:calc(var(--edge) + 149px)}
+#hud.playing #activity{pointer-events:none}
+#activity #feedback{pointer-events:none}
+@media (pointer:fine) and (min-width:761px){
+ #hud #pad,#hud.playing #activity #controls{display:none}
+ #hud #activity #gauge{bottom:var(--edge)}
+}
+@media(max-width:760px),(max-height:560px){
+ #expedition #compass{top:220px;left:10px;font-size:11px;padding:6px}
+ .playing #expedition #compass{top:99px}
+ #expedition #cycle{bottom:147px;left:auto;right:12px}
+}
+
+#activity #summary {background:linear-gradient(145deg,#16393afa,#0e2229fc);box-shadow:0 12px 60px #0f202f66,0 0 0 100vw #071a245e;border:1px solid #ffffff27;}
+#activity #summary p{color:#fff4df;margin:15px auto 22px}
+#summary button{margin:0 5px}
+#expedition #pausePanel{inset:0;display:grid;place-items:center;background:#0c19255a;z-index:15;backdrop-filter:blur(4px)}
+
+#pausePanel button{pointer-events:auto;border:1px solid #ffc97488;color:#ffde9e;background:#142e39f5;font-size:19px;padding:18px 32px}
+
+@media(min-width:812px) and (min-height:560px){
+ #hud #activity.racing>header{left:auto;right:var(--edge);top:calc(var(--edge) + 52px);transform:none;align-items:flex-end;flex-direction:column;gap:4px;min-width:0;padding:10px 15px;border-radius:13px;background:#102827dc;font-size:13px;font-variant-numeric:tabular-nums}
+ #activity.racing>header strong{font-size:14px}
+ #hud #activity.airborne>header{width:max-content}
+}
+#activity>header,#activity #gauge{pointer-events:none}
+
+#hud #activity.inside #gauge {white-space:nowrap;font-size:14px}
+#hud #activity.atTable #gauge::before{display:block;content:"";height:4px;border-radius:3px;margin:0 6px 6px;background:linear-gradient(to right,#fcc961 var(--shot),#557377 var(--shot))}
+#hud #activity.inside:not(.cooking) header {min-width:max-content}
+#hud #activity.arrived::before {content:"";position:fixed;inset:0;pointer-events:none;animation:doors .41s ease-out forwards;background:#15232c}
+@keyframes doors{0%{opacity:.93}100%{opacity:0}}
+@media(min-width:760px) and (pointer:fine){#activity.atTable #gauge::after{content:"　·　A / D 微调　W / S 或滚轮调力度";opacity:.78}}
+@media(max-width:760px),(max-height:560px){#hud #activity.atTable header {font-size:11px;gap:6px;left:12px;transform:none;padding:7px 12px}#hud #activity.atTable header strong{display:none}#hud #activity.atTable #gauge{font-size:11px;padding:6px 8px;min-width:0;bottom:66px}}

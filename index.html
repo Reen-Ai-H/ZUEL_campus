@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#153433" />
+    <title>财大小吃街 · 南湖小世界</title>
+    <link rel="icon" href="/logo.svg" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="南湖小吃街三维场景"></canvas>
+    <div id="hud"></div>
+    <div id="loading">
+      <img id="postcard" src="/xiaonan.jpg" alt="" fetchpriority="high" />
+      <div class="launchName">
+        <span class="launchEyebrow">中南财经政法大学　·　南湖校区</span>
+        <h1>财大小吃街</h1>
+        <div class="launchSub"><span>南湖小世界</span></div>
+      </div>
+      <div class="launchFoot">
+        <div class="launchHint"><span class="keys">走近车棚，按 <kbd>F</kbd> 借车。车多时按 <kbd>Q</kbd> 换一辆。</span><span class="fingers">走近车棚，点「骑上小青」。</span></div>
+        <span id="launchStage" role="status">正在打开南湖校区</span>
+        <div class="launchBar"><i></i></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

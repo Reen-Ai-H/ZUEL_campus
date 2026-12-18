@@ -1,0 +1,46 @@
+#activity #cook{position:absolute;inset:0;touch-action:none;pointer-events:auto;cursor:grab}
+#cookTools{position:absolute;inset:0;pointer-events:none}
+#cookTools button.hotspot{
+ position:absolute;left:0;top:0;will-change:transform;
+ pointer-events:auto;white-space:nowrap;
+ padding:5px 11px;background:#17282ad9;color:#fff5dc;
+ border:1px solid #f9ebc96b;border-radius:8px;
+ font-size:14px;font-weight:650;box-shadow:0 3px 9px #32180730;
+ min-width:56px;min-height:31px;transition:background .2s,color .2s;
+}
+#cookTools button.glow,#cookTools button.hotspot:hover{background:#fdd07a;color:#2a2116;border-color:#ffecad}
+#cookTools button.picked{background:#116e61}
+#cook #speech{
+ position:absolute;transform:translate(-50%,-45%);
+ width:max-content;max-width:min(64vw,425px);padding:10px 20px;
+ border-radius:15px;background:#fff2d8;color:#4d3326;font-weight:bold;
+ font-size:clamp(14px,1.2vw,19px);filter:drop-shadow(0 3px 7px #26181650);
+ pointer-events:none
+}
+#speech:after{content:'';position:absolute;width:13px;height:13px;bottom:-6px;left:48%;background:inherit;transform:rotate(45deg)}
+#speech:before{content:'';position:absolute;left:8%;bottom:2px;width:calc(var(--remaining)*.84);height:3px;background:#df9550;border-radius:3px}
+#cook #speech.thanks{background:#b6f1ce}
+#cook #cookFoot{
+ position:absolute;display:flex;gap:16px;align-items:center;justify-content:center;
+ bottom:14px;left:50%;transform:translateX(-50%);width:max-content;max-width:98%;
+ padding:8px 11px;border:1px solid #fff2;border-radius:15px;background:#142d2bea;text-align:center
+}
+#cookFoot>div{min-width:min(25vw,290px)}
+#cookFoot button{font-size:13px;white-space:nowrap;background:#ffffff20;min-height:38px}
+#cookFoot button:hover{background:#754636}
+#cookFoot #hint{color:#ffdb93;font-size:15px}
+#heat{position:relative;margin:6px auto;height:6px;border-radius:3px;background:linear-gradient(90deg,#638981 53%,#ffbf46 53% 84%,#c65439 84%)}
+#heat i{position:absolute;top:-3px;left:0;height:12px;width:4px;background:#fff;border-radius:2px}
+#cook #cookTip{position:absolute;bottom:17%;left:50%;transform:translateX(-50%);padding:6px 13px;color:#fff;background:#943d27f0;border-radius:8px;pointer-events:none}
+#hud #activity.cooking>header{left:18px;top:16px;transform:none;padding:8px 14px;min-width:0;border-radius:10px}
+#activity.cooking .leave{top:16px}
+#sound{font-size:12px;white-space:nowrap}
+@media(max-height:590px),(max-width:760px){
+ #cook #cookFoot{bottom:5px;gap:6px;padding:4px;width:max-content}
+ #cookFoot #hint{font-size:12px}
+ #cookFoot small{font-size:10px}
+ #cookTools button.hotspot{font-size:12px;min-width:40px;padding:4px 6px;min-height:26px}
+ #hud #activity.cooking>header{left:6px;top:6px;font-size:11px;padding:6px}
+ #activity.cooking .leave{top:6px;right:6px;font-size:12px;padding:7px}
+ #cook #speech{font-size:12px;padding:7px 11px}
+}
