@@ -28,4 +28,13 @@ npm run preview
 
 第一条运行规则测试，第二条检查类型并生成 `dist/`，第三条在本地预览构建结果。打开终端给出的网址，检查能否进校园、出摊和播放音乐。
 
-部署静态网站时选择 Node.js 24，安装命令为 `npm ci`，构建命令为 `npm run build`，发布目录为 `dist`。保留目录结构，子目录网址以 `/` 结尾。游戏无需后端服务。更换浏览器、域名或端口后，旧进度不会自动迁移。
+## 在线试玩版
+
+推送到本仓库的 `main` 分支后，[GitHub Actions](../.github/workflows/pages.yml) 会自动测试、构建并发布到 [GitHub Pages](https://reen-ai-h.github.io/ZUEL_campus/)。测试或构建失败时不会替换线上版本。
+
+本地用 `npm run build:pages` 生成同样的压缩版，再用 `npm run preview` 查看。两个构建命令都重新生成 `dist/`，请勿直接修改里面的文件。
+
+- `npm run build` 使用原始素材，适合本地核对画质。
+- `npm run build:pages` 仅处理发布副本。模型用 gzip 无损压缩，浏览器解压后再载入。贴图按用途调整尺寸和质量，音乐保持原样。参数见 [pack-pages.mjs](../tools/pack-pages.mjs)。
+
+如果自行部署，请选 Node.js 24，运行 `npm ci` 和 `npm run build:pages`，仅发布 `dist/` 里的文件。保留目录结构，子目录网址以 `/` 结尾。游戏无需后端。更换浏览器、域名或端口后，旧进度不会自动迁移。

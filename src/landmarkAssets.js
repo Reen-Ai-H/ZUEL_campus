@@ -44,7 +44,22 @@ const illumination={TaiLit:[0xffd690,.014],TaiTube:[0xffefce,1.761],TaiSpot:[0xf
  Letter:[0xffbe49,.57], Red:[0xbd1d10,.12],
 }
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
-export const loadModel=file=>loader.loadAsync('.'+file)
+export async function loadModel(file) {
+  const url = '.' + file
+  if (typeof __PACKED_MODELS__ === 'undefined' || !__PACKED_MODELS__) return loader.loadAsync(url)
+  const response = await fetch(url + '.bin')
+  if (!response.ok) throw Error('加载模型失败 ' + file + ' (' + response.status + ')')
+  let bytes
+  if (typeof DecompressionStream === 'function' && response.body) {
+    const stream = response.body.pipeThrough(new DecompressionStream('gzip'))
+    bytes = await new Response(stream).arrayBuffer()
+  } else {
+    const { gunzipSync } = await import('three/addons/libs/fflate.module.js')
+    const raw = gunzipSync(new Uint8Array(await response.arrayBuffer()))
+    bytes = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)
+  }
+  return loader.parseAsync(bytes, './')
+}
 export function landmarks(){
  const darkness={value:0}
  const glass=architecturalGlass(darkness)
