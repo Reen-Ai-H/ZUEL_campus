@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="56" viewBox="0 0 192 56" role="img" aria-label="腾讯云 CloudBase 试玩">
+  <title>腾讯云 CloudBase 试玩</title>
+  <rect x="2" y="5" width="188" height="50" rx="25" fill="#124b49"/>
+  <rect x="2" y="2" width="188" height="49" rx="24.5" fill="#ffbd42" stroke="#124b49" stroke-width="2.8"/>
+  <path d="M16 15Q21 8 31 8H158" fill="none" stroke="#ffe497" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M24 19q0-2.8 2.6-1.4l14 8.2q2.8 1.7 0 3.4l-14 8.2Q24 39 24 36Z" fill="#103f3c"/>
+  <text x="109" y="35" fill="#103f3c" text-anchor="middle" font-family="Arial,Noto Sans SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="21" font-weight="800" letter-spacing="0.7">腾讯云试玩</text>
+</svg>

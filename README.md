@@ -5,11 +5,13 @@
 <h3 align="center">回到中南财，再下课一次。</h3>
 
 <p align="center">
-  <a href="https://reen-ai-h.github.io/ZUEL_campus/"><img src="docs/play.svg" width="208" alt="在线试玩《南湖小世界》"></a>
+  <a href="https://zuel-campus-xvmai-d1grww3kw98852ee1.webapps.tcloudbase.com/"><img src="docs/play-cloudbase.svg" width="156" alt="腾讯云 CloudBase 试玩"></a>
+  <a href="https://reen-ai-h.github.io/ZUEL_campus/"><img src="docs/play.svg" width="156" alt="GitHub Pages 试玩"></a>
 </p>
 
 <p align="center">
-  电脑浏览器直接玩　·　首次加载约 80 MB
+  电脑浏览器直接玩　·　首次加载约 80 MB<br>
+  腾讯云首次访问时，等 3 秒后点「确定访问」。
 </p>
 
 ## 今天去哪儿？
@@ -30,7 +32,9 @@
 
 ## 在自己的电脑上运行
 
-[在线试玩](https://reen-ai-h.github.io/ZUEL_campus/) 无需安装，进度保存在当前浏览器。想改代码或在本地玩，选一种方式展开。
+[腾讯云 CloudBase](https://zuel-campus-xvmai-d1grww3kw98852ee1.webapps.tcloudbase.com/) 和 [GitHub Pages](https://reen-ai-h.github.io/ZUEL_campus/) 都可以直接玩。两个入口的存档各自独立，想接着玩请用上次的浏览器和入口。
+
+想改代码或在本地玩，选一种方式展开。
 
 <details>
 <summary><strong>让 Agent 帮你启动</strong>　·　复制一段提示词</summary>
@@ -92,7 +96,7 @@ npm run dev
 
 - **页面空白**　请用终端给出的网址进入，直接双击 `index.html` 无法启动。检查浏览器是否启用了硬件加速并支持 WebGL 2。
 - **提示找不到 npm**　重新打开终端，运行 `node -v` 和 `npm -v` 检查安装。Windows 上如果 PowerShell 阻止脚本运行，可在命令提示符里执行以上命令。
-- **进度不见了**　在线版和本地版各自保存进度。请用上次的浏览器和网址打开，端口也要相同。
+- **进度不见了**　腾讯云、GitHub 和本地版分别保存进度。请用上次的浏览器和网址打开，本地版的端口也要相同。
 
 </details>
 

@@ -1,11 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="248" height="60" viewBox="0 0 248 60" role="img" aria-label="在线试玩">
-  <title>在线试玩</title>
-  <g fill="none" stroke="#eeaa32" stroke-width="3.2" stroke-linecap="round">
-    <path d="m14 13 6 6M5 29l11 1m0 15 5-5M234 13l-6 6m15 10-11 1m0 15-5-5"/>
-  </g>
-  <rect x="30" y="5" width="188" height="52" rx="26" fill="#124b49"/>
-  <rect x="30" y="2" width="188" height="51" rx="25.5" fill="#ffbd42" stroke="#124b49" stroke-width="2.8"/>
-  <path d="M44 15Q49 8 59 8H185" fill="none" stroke="#ffe497" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M64 19q0-2.8 2.6-1.4l14 8.2q2.8 1.7 0 3.4l-14 8.2Q64 39 64 36Z" fill="#103f3c"/>
-  <text x="140" y="35.4" fill="#103f3c" text-anchor="middle" font-family="Noto Sans SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="22" font-weight="900" letter-spacing="2.5">在线试玩</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="56" viewBox="0 0 192 56" role="img" aria-label="GitHub Pages 试玩">
+  <title>GitHub Pages 试玩</title>
+  <rect x="2" y="5" width="188" height="50" rx="25" fill="#103f3c"/>
+  <rect x="2" y="2" width="188" height="49" rx="24.5" fill="#11645f" stroke="#103f3c" stroke-width="2.8"/>
+  <path d="M16 15Q21 8 31 8H158" fill="none" stroke="#39918a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M20 19q0-2.8 2.6-1.4l14 8.2q2.8 1.7 0 3.4l-14 8.2Q20 39 20 36Z" fill="#fff8df"/>
+  <text x="109" y="35" fill="#fff8df" text-anchor="middle" font-family="Arial,Noto Sans SC,Microsoft YaHei,PingFang SC,sans-serif" font-size="20" font-weight="800" letter-spacing="0.25">GitHub 试玩</text>
 </svg>
