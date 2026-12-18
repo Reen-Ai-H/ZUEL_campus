@@ -1,3 +1,4 @@
+import { retryAsset } from './retryAsset.js'
 import * as T from 'three'
 import {detailMap} from './surfaces.js'
 import { cycleInstances } from './commuteModels.js'
@@ -106,7 +107,7 @@ export function vehicles(scene){
  const rows=[],hour={value:0},finishes=paints.map(t=>paint(hour,t))
  let prototypes,pool
  const crest=new Image()
- crest.src='./zuel.svg'
+
  const plateGeo=new T.PlaneGeometry(.231,.129)
  const sideGeo=new T.PlaneGeometry(.412,.07)
  const canvas=document.createElement('canvas')
@@ -169,7 +170,7 @@ export function vehicles(scene){
    return node
  }
  const ready=Promise.all([loadModel('/xiaoqing_campus.glb'),loadModel('/xiaohong_campus.glb'),loadModel('/xiaoqing_campus_far.glb'),
-   loadModel('/xiaohong_campus_far.glb'),crest.decode()]).then(([green,red,greenFar,redFar])=>{
+   loadModel('/xiaohong_campus_far.glb'),retryAsset('./zuel.svg', url => { crest.src = url; return crest.decode() })]).then(([green,red,greenFar,redFar])=>{
    const brand=document.createElement('canvas')
    brand.width=768;brand.height=132
    const g=brand.getContext('2d')

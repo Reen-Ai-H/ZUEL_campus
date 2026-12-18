@@ -1,3 +1,4 @@
+import { retryAsset } from './retryAsset.js'
 import * as T from 'three'
 import {architecturalGlass,buildingFinish} from './facadeOptics.js'
 import {floodlights} from './floodlights.js'
@@ -47,8 +48,17 @@ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 export async function loadModel(file) {
   const url = '.' + file
   if (typeof __PACKED_MODELS__ === 'undefined' || !__PACKED_MODELS__) return loader.loadAsync(url)
-  const response = await fetch(url + '.bin')
-  if (!response.ok) throw Error('加载模型失败 ' + file + ' (' + response.status + ')')
+  const bytes = await retryAsset(url + '.bin', unpackModel)
+  return loader.parseAsync(bytes, './')
+}
+
+async function unpackModel(url) {
+  const response = await fetch(url)
+  if (!response.ok) {
+    const error = new Error('加载模型失败 ' + url + ' (' + response.status + ')')
+    error.status = response.status
+    throw error
+  }
   let bytes
   if (typeof DecompressionStream === 'function' && response.body) {
     const stream = response.body.pipeThrough(new DecompressionStream('gzip'))
@@ -58,7 +68,7 @@ export async function loadModel(file) {
     const raw = gunzipSync(new Uint8Array(await response.arrayBuffer()))
     bytes = raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)
   }
-  return loader.parseAsync(bytes, './')
+  return bytes
 }
 export function landmarks(){
  const darkness={value:0}

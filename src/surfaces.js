@@ -1,6 +1,7 @@
+import { retryAsset } from './retryAsset.js'
 import * as T from 'three'
 
-const source=new T.TextureLoader(),maps=new Map()
+const source=new T.ImageLoader(),maps=new Map()
 const blockIndex=typeof __NANHU_BLOCKS__==='undefined'?{}:__NANHU_BLOCKS__
 let supportsBlocks=false
 const loading=[]
@@ -12,6 +13,16 @@ export async function waitForSurfaces(){
     const failures=(await Promise.all(loading.splice(0))).filter(Boolean)
     if(failures.length)throw failures[0]
   }
+}
+function webp(name) {
+  const texture = new T.Texture()
+  const load = retryAsset('./surface/' + name, url => source.loadAsync(url))
+    .then(image => {
+      texture.image = image
+      texture.needsUpdate = true
+    })
+  loading.push(load.catch(error => error))
+  return texture
 }
 function compressed(name,[width,height,flip]){
   const file='./gpu/'+name.replace(/\.webp$/,'.bc7.gz')
@@ -50,7 +61,7 @@ function compressed(name,[width,height,flip]){
 export function detailMap(name,srgb=false){
   if(!maps.has(name)){
     const info=blockIndex[name]
-    const tex=supportsBlocks&&info&&info[3]===srgb?compressed(name,info):source.load('./surface/'+name)
+    const tex=supportsBlocks&&info&&info[3]===srgb?compressed(name,info):webp(name)
     tex.wrapS=tex.wrapT=T.RepeatWrapping
     tex.anisotropy=6
     tex.name=name

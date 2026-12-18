@@ -1,3 +1,4 @@
+import { retryAsset } from '../retryAsset.js'
 import {lowerInGlass} from '../viewDetail.js'
 import * as T from 'three'
 import {loadModel} from '../landmarkAssets.js'
@@ -75,7 +76,7 @@ async function photos(){
  const loader=new T.ImageLoader()
  await Promise.all([...Object.keys(decks),'meihuagao2','meihuagao3'].map(async name=>{
   const file='xy_dish_'+name+'.webp'
-  foodPrints.set(name,await loader.loadAsync('./surface/'+file))
+  foodPrints.set(name,await retryAsset('./surface/'+file, url => loader.loadAsync(url)))
  }))
 }
 export function loadCarts(){
